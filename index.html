@@ -85,7 +85,7 @@
     "operatingSystem": "Windows, Linux, macOS",
     "description": "Offline bioinformatics workflow manager for Nextflow and nf-core pipelines.",
     "url": "https://mohdsinanm.github.io/OmixForge/",
-    "softwareVersion": "1.0",
+    "softwareVersion": "2.0.3",
     "offers": {
         "@type": "Offer",
         "price": "0",
@@ -133,7 +133,7 @@
     <section class="hero-section">
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="badge-pill">Version 2.0.0 Available</div>
+                <div class="badge-pill">Version 2.0.3 Available</div>
                 <h1>Bioinformatics Workflows,<br><span class="gradient-text">Forged with Simplicity</span></h1>
                 <p class="hero-description">
                     OmixForge is a comprehensive, offline-capable bioinformatics desktop application that simplifies the orchestration of Nextflow (nf-core) pipelines. Manage, configure, and execute workflows without command-line complexities.
@@ -202,6 +202,14 @@
                     </div>
                     <h3>Plugin Ecosystem</h3>
                     <p>Extend OmixForge directly through the internal Plugin Store. Build custom pipeline configurations, modules, and data visualization plugins.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <svg viewBox="0 0 24 24" class="feature-icon"><path d="M8 8v8M16 8v8M8 12h8M5 5l3 3M19 5l-3 3M5 19l3-3M19 19l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="5" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    </div>
+                    <h3>AI MCP Integration</h3>
+                    <p>Connect compatible AI tools through Model Context Protocol to inspect workflows, prepare reviewed configurations, launch approved analyses, and monitor logs.</p>
                 </div>
 
                 <div class="feature-card">
@@ -341,6 +349,7 @@ poetry shell</code></pre>
                         <li><button class="docs-nav-btn" data-doc="workflows" role="tab" aria-selected="false" aria-controls="panel-workflows">Running Workflows</button></li>
                         <li><button class="docs-nav-btn" data-doc="private-mode" role="tab" aria-selected="false" aria-controls="panel-private-mode">Private Mode & Security</button></li>
                         <li><button class="docs-nav-btn" data-doc="plugins" role="tab" aria-selected="false" aria-controls="panel-plugins">Plugins Ecosystem</button></li>
+                        <li><button class="docs-nav-btn" data-doc="mcp" role="tab" aria-selected="false" aria-controls="panel-mcp">MCP AI Integration</button></li>
                         <li><button class="docs-nav-btn" data-doc="troubleshooting" role="tab" aria-selected="false" aria-controls="panel-troubleshooting">Troubleshooting</button></li>
                     </ul>
                 </aside>
@@ -583,6 +592,55 @@ sudo apt-get install -f</code></pre>
                             <li>Locate and select the target encrypted file (<code>.enc</code>).</li>
                             <li>Click the <strong>Decrypt</strong> button. Input your session password. Decrypted results write to target paths.</li>
                         </ol>
+                    </div>
+
+                    <!-- mcp -->
+                    <div class="doc-panel" id="panel-mcp" role="tabpanel">
+                        <h3>Model Context Protocol (MCP) Integration</h3>
+                        <hr>
+                        <p>OmixForge's MCP integration lets compatible AI tools inspect installed nf-core workflows and launch approved pipeline analyses directly from OmixForge.</p>
+
+                        <h4>Available MCP Tools</h4>
+                        <ul>
+                            <li>List available workflows.</li>
+                            <li>Read workflow parameters and schemas.</li>
+                            <li>Create reviewed workflow configurations.</li>
+                            <li>Launch approved analyses.</li>
+                            <li>Check execution status and read bounded logs.</li>
+                        </ul>
+
+                        <h4>How to Use MCP</h4>
+                        <ol>
+                            <li>Open OmixForge and enable <strong>MCP</strong> in Settings.</li>
+                            <li>Configure a compatible MCP client, such as VS Code, with the OmixForge MCP server entry.</li>
+                            <li>Ask the AI tool to list available pipelines or inspect a pipeline, such as <code>demo</code>.</li>
+                            <li>Create a workflow configuration with the required parameters, for example:
+                                <ul>
+                                    <li><code>input</code>: absolute path to a sample sheet.</li>
+                                    <li><code>outdir</code>: absolute path for pipeline results.</li>
+                                </ul>
+                            </li>
+                            <li>Review the proposed configuration before running it.</li>
+                            <li>Launch the workflow through the MCP client.</li>
+                            <li>Monitor the execution with status and log tools until it completes.</li>
+                        </ol>
+
+                        <p>Pipeline results are written to the selected run directory, and run metadata and logs remain visible in OmixForge.</p>
+
+                        <h4>Why It Is Useful</h4>
+                        <ul>
+                            <li>Turns pipeline setup and execution into a guided AI-assisted workflow.</li>
+                            <li>Reduces repetitive parameter entry and Nextflow command construction.</li>
+                            <li>Uses the same local pipelines, settings, sample sheets, and run directories as the desktop app.</li>
+                            <li>Keeps execution public/private and configuration approval behavior under OmixForge control.</li>
+                            <li>Makes run status and logs accessible without manually writing Nextflow commands.</li>
+                        </ul>
+
+                        <div class="alert alert-warning">
+                            <p><strong>Security:</strong> MCP execution and configuration-writing permissions must be explicitly enabled. Private run paths and sensitive parameter values are protected from public MCP access.</p>
+                        </div>
+
+                        <p><strong>For full documentation, visit <a href="https://github.com/mohdsinanm/OmixForge" target="_blank" rel="noopener">OmixForge on GitHub</a>.</strong></p>
                     </div>
 
                     <!-- plugins -->
